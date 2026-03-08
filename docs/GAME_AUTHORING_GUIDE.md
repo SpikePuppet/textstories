@@ -9,6 +9,31 @@ This framework treats your adventure as a graph:
 - Default deployed game file: `public/game-definition.json`
 - You can replace this file with your own story.
 - App config file: `public/game-config.json`
+- Draft story files created by the wizard: `stories/*.json`
+
+## Story wizard (interactive CLI)
+
+Run the wizard:
+
+```bash
+bun run story:wizard
+```
+
+The wizard lets you define:
+- story metadata
+- each screen (node) and its text
+- choices on `scene` screens
+
+It saves your draft to `stories/<name>.json` even if there are validation errors, then prints:
+- errors (not deploy-ready)
+- warnings (deployable but flagged)
+- node/choice references to fix issues
+
+When there are no validation errors, the wizard prints a manual deploy command:
+
+```bash
+cp stories/<name>.json public/game-definition.json
+```
 
 ## JSON schema
 

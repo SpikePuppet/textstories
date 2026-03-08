@@ -7,7 +7,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "story:wizard": "bun run scripts/story-wizard.ts"
   },
   "dependencies": {
     "react": "^19.2.4",
