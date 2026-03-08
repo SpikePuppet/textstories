@@ -1,8 +1,17 @@
 :root {
-  font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --app-font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --app-text-color: #f3f2ec;
+  --app-background: radial-gradient(circle at top, #284444 0%, #182326 45%, #0f1518 100%);
+  --panel-border: rgba(255, 255, 255, 0.2);
+  --panel-background: rgba(9, 16, 18, 0.68);
+  --choice-background: rgba(53, 95, 94, 0.4);
+  --choice-hover-background: rgba(69, 118, 117, 0.55);
+  --restart-background: rgba(89, 83, 50, 0.45);
+
+  font-family: var(--app-font-family);
   line-height: 1.5;
-  color: #f3f2ec;
-  background: radial-gradient(circle at top, #284444 0%, #182326 45%, #0f1518 100%);
+  color: var(--app-text-color);
+  background: var(--app-background);
 }
 
 * {
@@ -27,10 +36,10 @@ body {
 }
 
 .panel {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--panel-border);
   border-radius: 14px;
   padding: 1.25rem;
-  background: rgba(9, 16, 18, 0.68);
+  background: var(--panel-background);
   backdrop-filter: blur(8px);
 }
 
@@ -77,16 +86,16 @@ button {
   padding: 0.65rem 0.85rem;
   font: inherit;
   color: inherit;
-  background: rgba(53, 95, 94, 0.4);
+  background: var(--choice-background);
   cursor: pointer;
 }
 
 button:hover {
-  background: rgba(69, 118, 117, 0.55);
+  background: var(--choice-hover-background);
 }
 
 .restart-button {
-  background: rgba(89, 83, 50, 0.45);
+  background: var(--restart-background);
 }
 
 .history-panel h2 {

@@ -3,30 +3,41 @@ import {
   createGame,
   getUserErrorMessageFromUnknown,
   isGameDefinition,
-  validateGame
+  validateGame,
 } from "./game/engine";
 import { loadGameDefinition } from "./game/loader";
+import { applyTheme, DEFAULT_THEME_ID } from "./theme/themes";
 import type { GameNode, GameRuntime, HistoryEntry } from "./game/types";
 import { GameScreen } from "./ui/GameScreen";
 
 const DEFAULT_ERROR_MESSAGE =
   "The adventure is taking a short break right now. Please try again in a moment.";
 
-type LoadStatus = "loading" | "ready" | "error";
+enum LoadStatus {
+  LOADING,
+  READY,
+  ERROR,
+}
 
 export default function App() {
-  const [loadStatus, setLoadStatus] = useState<LoadStatus>("loading");
+  const [loadStatus, setLoadStatus] = useState<LoadStatus>(LoadStatus.LOADING);
   const [runtime, setRuntime] = useState<GameRuntime | null>(null);
   const [currentNode, setCurrentNode] = useState<GameNode | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [gameTitle, setGameTitle] = useState("Text Adventure");
-  const [playerErrorMessage, setPlayerErrorMessage] = useState(DEFAULT_ERROR_MESSAGE);
+  const [playerErrorMessage, setPlayerErrorMessage] = useState(
+    DEFAULT_ERROR_MESSAGE,
+  );
+
+  useEffect(() => {
+    applyTheme(DEFAULT_THEME_ID);
+  }, []);
 
   useEffect(() => {
     let mounted = true;
 
     const initialize = async () => {
-      setLoadStatus("loading");
+      setLoadStatus(LoadStatus.LOADING);
 
       try {
         const loadedDefinition = await loadGameDefinition();
@@ -36,7 +47,9 @@ export default function App() {
         }
 
         if (!isGameDefinition(loadedDefinition)) {
-          throw new Error("Loaded JSON did not match the expected game definition shape.");
+          throw new Error(
+            "Loaded JSON did not match the expected game definition shape.",
+          );
         }
 
         const validation = validateGame(loadedDefinition);
@@ -59,7 +72,7 @@ export default function App() {
         setRuntime(gameRuntime);
         setCurrentNode(gameRuntime.getCurrentNode());
         setHistory(gameRuntime.getHistory());
-        setLoadStatus("ready");
+        setLoadStatus(LoadStatus.READY);
       } catch (error) {
         console.error("Failed to initialize game", error);
 
@@ -70,7 +83,7 @@ export default function App() {
         setRuntime(null);
         setCurrentNode(null);
         setHistory([]);
-        setLoadStatus("error");
+        setLoadStatus(LoadStatus.ERROR);
       }
     };
 
@@ -92,7 +105,7 @@ export default function App() {
       setHistory(runtime.getHistory());
     } catch (error) {
       console.error("Failed to apply choice", error);
-      setLoadStatus("error");
+      setLoadStatus(LoadStatus.ERROR);
     }
   };
 
@@ -107,11 +120,11 @@ export default function App() {
       setHistory(runtime.getHistory());
     } catch (error) {
       console.error("Failed to restart game", error);
-      setLoadStatus("error");
+      setLoadStatus(LoadStatus.ERROR);
     }
   };
 
-  if (loadStatus === "loading") {
+  if (loadStatus === LoadStatus.LOADING) {
     return (
       <main className="status-screen">
         <h1>Loading adventure...</h1>
@@ -119,7 +132,7 @@ export default function App() {
     );
   }
 
-  if (loadStatus === "error" || !runtime || !currentNode) {
+  if (loadStatus === LoadStatus.ERROR || !runtime || !currentNode) {
     return (
       <main className="status-screen">
         <h1>Adventure unavailable</h1>
