@@ -6,6 +6,8 @@
   --app-background: radial-gradient(ellipse at top, #020c02 0%, #000000 100%);
   --panel-border: rgba(0, 255, 65, 0.18);
   --panel-background: rgba(0, 8, 0, 0.75);
+  --choice-color: rgba(0, 255, 65, 0.5);
+  --choice-hover-color: #00ff41;
   --node-scene-background: rgba(0, 255, 65, 0.12);
   --node-win-background: rgba(0, 255, 65, 0.25);
   --node-lose-background: rgba(255, 40, 40, 0.2);
@@ -83,7 +85,7 @@ body {
 }
 
 .choice {
-  color: var(--app-text-muted);
+  color: var(--choice-color);
   cursor: pointer;
   padding: 0.15rem 0;
   transition: color 0.15s, text-shadow 0.15s;
@@ -91,7 +93,7 @@ body {
 
 .choice:hover,
 .choice:focus-visible {
-  color: var(--app-text-color);
+  color: var(--choice-hover-color);
   text-shadow: var(--app-text-glow);
   outline: none;
 }

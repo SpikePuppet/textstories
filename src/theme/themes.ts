@@ -20,6 +20,8 @@ export const themes: Record<string, ThemeDefinition> = {
       "--app-background": "radial-gradient(ellipse at top, #020c02 0%, #000000 100%)",
       "--panel-border": "rgba(0, 255, 65, 0.18)",
       "--panel-background": "rgba(0, 8, 0, 0.75)",
+      "--choice-color": "rgba(0, 255, 65, 0.5)",
+      "--choice-hover-color": "#00ff41",
       "--node-scene-background": "rgba(0, 255, 65, 0.12)",
       "--node-win-background": "rgba(0, 255, 65, 0.25)",
       "--node-lose-background": "rgba(255, 40, 40, 0.2)"
@@ -36,6 +38,8 @@ export const themes: Record<string, ThemeDefinition> = {
       "--app-background": "radial-gradient(circle at top, #284444 0%, #182326 45%, #0f1518 100%)",
       "--panel-border": "rgba(255, 255, 255, 0.2)",
       "--panel-background": "rgba(9, 16, 18, 0.68)",
+      "--choice-color": "rgba(243, 242, 236, 0.5)",
+      "--choice-hover-color": "#f3f2ec",
       "--node-scene-background": "rgba(112, 188, 166, 0.2)",
       "--node-win-background": "rgba(124, 219, 130, 0.2)",
       "--node-lose-background": "rgba(220, 109, 109, 0.2)"
