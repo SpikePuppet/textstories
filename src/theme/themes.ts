@@ -1,6 +1,10 @@
+/** Theme definition used to map semantic CSS variables to concrete values. */
 export interface ThemeDefinition {
+  /** Stable key used in config and root dataset. */
   id: string;
+  /** Human-readable label for tooling/settings UIs. */
   label: string;
+  /** CSS variable map applied to the document root. */
   variables: Record<string, string>;
 }
 

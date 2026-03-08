@@ -1,8 +1,11 @@
 import { DEFAULT_THEME_ID } from "../theme/themes";
 
+/** App-level configuration loaded independently from game content JSON. */
 export interface GameConfig {
+  /** Active theme id resolved against the in-app theme registry. */
   themeId: string;
   history: {
+    /** Whether transcript UI is available to players. */
     enabled: boolean;
   };
 }
