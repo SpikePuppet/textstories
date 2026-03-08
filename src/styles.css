@@ -132,6 +132,24 @@ button:hover {
   margin: 0;
 }
 
+.start-screen {
+  min-height: calc(100vh - 3rem);
+  display: grid;
+  place-content: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+
+.start-screen h1,
+.start-screen p {
+  margin: 0;
+}
+
+.start-screen button {
+  margin: 0 auto;
+  min-width: 12rem;
+}
+
 @media (max-width: 880px) {
   .app-shell {
     grid-template-columns: 1fr;

@@ -30,6 +30,7 @@ export default function App() {
     DEFAULT_ERROR_MESSAGE,
   );
   const [historyEnabled, setHistoryEnabled] = useState(true);
+  const [hasStarted, setHasStarted] = useState(false);
 
   useEffect(() => {
     applyTheme(DEFAULT_THEME_ID);
@@ -80,6 +81,7 @@ export default function App() {
         setRuntime(gameRuntime);
         setCurrentNode(gameRuntime.getCurrentNode());
         setHistory(gameRuntime.getHistory());
+        setHasStarted(false);
         setLoadStatus(LoadStatus.READY);
       } catch (error) {
         console.error("Failed to initialize game", error);
@@ -145,6 +147,18 @@ export default function App() {
       <main className="status-screen">
         <h1>Adventure unavailable</h1>
         <p>{playerErrorMessage}</p>
+      </main>
+    );
+  }
+
+  if (!hasStarted) {
+    return (
+      <main className="start-screen">
+        <h1>{gameTitle}</h1>
+        <p>Press start when you are ready to begin.</p>
+        <button type="button" onClick={() => setHasStarted(true)}>
+          Start adventure
+        </button>
       </main>
     );
   }
