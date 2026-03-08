@@ -35,7 +35,7 @@ export function GameScreen({
 
   return (
     <main className="app-shell">
-      <section className="panel scene-panel">
+      <section className="scene-panel">
         <h1>{gameTitle}</h1>
         <p className={`node-type node-type-${currentNode.type}`}>
           {currentNode.type.toUpperCase()}
@@ -73,7 +73,7 @@ export function GameScreen({
       </section>
 
       {historyEnabled && isHistoryVisible ? (
-        <aside className="panel history-panel">
+        <aside className="history-panel">
           <h2>Transcript</h2>
           <ol>
             {history.map((entry, index) => (
