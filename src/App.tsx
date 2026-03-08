@@ -130,6 +130,7 @@ export default function App() {
       const restartedNode = runtime.restart();
       setCurrentNode(restartedNode);
       setHistory(runtime.getHistory());
+      setHasStarted(false);
     } catch (error) {
       console.error("Failed to restart game", error);
       setLoadStatus(LoadStatus.ERROR);
