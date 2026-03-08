@@ -43,13 +43,25 @@ export function GameScreen({
         <p className="scene-text">{currentNode.text}</p>
 
         {!isTerminal ? (
-          <div className="choices">
+          <ul className="choices">
             {currentNode.choices.map((choice) => (
-              <button key={choice.id} type="button" onClick={() => onChoose(choice.id)}>
-                {choice.label}
-              </button>
+              <li
+                key={choice.id}
+                className="choice"
+                role="button"
+                tabIndex={0}
+                onClick={() => onChoose(choice.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onChoose(choice.id);
+                  }
+                }}
+              >
+                {">"} {choice.label}
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <p className="terminal-message">
             {currentNode.type === "win" ? "You won this run." : "You lost this run."}
