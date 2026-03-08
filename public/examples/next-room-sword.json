@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Find the Sword",
+    "startNodeId": "bedroom",
+    "version": "1.0.0",
+    "userErrorMessage": "The sword quest is unavailable right now."
+  },
+  "nodes": [
+    {
+      "id": "bedroom",
+      "type": "scene",
+      "text": "You are in your bedroom. The door to the next room is open.",
+      "choices": [
+        {
+          "id": "go_next_room",
+          "label": "Go to the next room",
+          "nextNodeId": "next_room"
+        }
+      ]
+    },
+    {
+      "id": "next_room",
+      "type": "scene",
+      "text": "You enter the next room and see a sword on a wooden table.",
+      "choices": [
+        {
+          "id": "pick_up_sword",
+          "label": "Pick up the sword",
+          "nextNodeId": "armed"
+        },
+        {
+          "id": "walk_away",
+          "label": "Walk away without the sword",
+          "nextNodeId": "unarmed"
+        }
+      ]
+    },
+    {
+      "id": "armed",
+      "type": "win",
+      "text": "You grip the sword and feel ready for whatever comes next."
+    },
+    {
+      "id": "unarmed",
+      "type": "lose",
+      "text": "You leave empty-handed and miss your chance."
+    }
+  ]
+}
