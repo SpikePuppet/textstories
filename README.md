@@ -39,3 +39,8 @@ bun run build
 ```bash
 bun test
 ```
+
+## Guides
+
+- Game authoring: `docs/GAME_AUTHORING_GUIDE.md`
+- Framework extension: `docs/EXTENDING_FRAMEWORK_GUIDE.md`
