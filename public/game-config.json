@@ -1,6 +1,6 @@
 {
-  "themeId": "dev",
+  "themeId": "matrix",
   "history": {
-    "enabled": true
+    "enabled": false
   }
 }

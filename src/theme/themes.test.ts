@@ -7,7 +7,7 @@ describe("themes", () => {
     expect(theme.id).toBe(DEFAULT_THEME_ID);
   });
 
-  test("applies the dev theme variables", () => {
+  test("applies the default matrix theme variables", () => {
     const styleStore = new Map<string, string>();
     const originalDocument = globalThis.document;
     (globalThis as { document: Document }).document = {
@@ -22,11 +22,11 @@ describe("themes", () => {
       }
     } as unknown as Document;
 
-    const theme = applyTheme("dev");
+    const theme = applyTheme("matrix");
 
-    expect(theme.id).toBe("dev");
-    expect(document.documentElement.dataset.theme).toBe("dev");
-    expect(document.documentElement.style.getPropertyValue("--app-text-color")).toBe("#f3f2ec");
+    expect(theme.id).toBe("matrix");
+    expect(document.documentElement.dataset.theme).toBe("matrix");
+    expect(document.documentElement.style.getPropertyValue("--app-text-color")).toBe("#00ff41");
 
     globalThis.document = originalDocument;
   });

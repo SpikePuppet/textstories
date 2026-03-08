@@ -1,12 +1,17 @@
 :root {
-  --app-font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
-  --app-text-color: #f3f2ec;
-  --app-background: radial-gradient(circle at top, #284444 0%, #182326 45%, #0f1518 100%);
-  --panel-border: rgba(255, 255, 255, 0.2);
-  --panel-background: rgba(9, 16, 18, 0.68);
-  --choice-background: rgba(53, 95, 94, 0.4);
-  --choice-hover-background: rgba(69, 118, 117, 0.55);
-  --restart-background: rgba(89, 83, 50, 0.45);
+  --app-font-family: "Share Tech Mono", "Fira Mono", "Courier New", monospace;
+  --app-text-color: #00ff41;
+  --app-text-muted: rgba(0, 255, 65, 0.5);
+  --app-text-glow: 0 0 8px rgba(0, 255, 65, 0.6);
+  --app-background: radial-gradient(ellipse at top, #020c02 0%, #000000 100%);
+  --panel-border: rgba(0, 255, 65, 0.18);
+  --panel-background: rgba(0, 8, 0, 0.75);
+  --choice-background: rgba(0, 255, 65, 0.08);
+  --choice-hover-background: rgba(0, 255, 65, 0.18);
+  --restart-background: rgba(0, 255, 65, 0.05);
+  --node-scene-background: rgba(0, 255, 65, 0.12);
+  --node-win-background: rgba(0, 255, 65, 0.25);
+  --node-lose-background: rgba(255, 40, 40, 0.2);
 
   font-family: var(--app-font-family);
   line-height: 1.5;
@@ -46,6 +51,7 @@ body {
 .scene-panel h1 {
   margin-top: 0;
   margin-bottom: 0.35rem;
+  text-shadow: var(--app-text-glow);
 }
 
 .node-type {
@@ -58,15 +64,15 @@ body {
 }
 
 .node-type-scene {
-  background: rgba(112, 188, 166, 0.2);
+  background: var(--node-scene-background);
 }
 
 .node-type-win {
-  background: rgba(124, 219, 130, 0.2);
+  background: var(--node-win-background);
 }
 
 .node-type-lose {
-  background: rgba(220, 109, 109, 0.2);
+  background: var(--node-lose-background);
 }
 
 .scene-text {
@@ -81,17 +87,19 @@ body {
 }
 
 button {
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--panel-border);
   border-radius: 10px;
   padding: 0.65rem 0.85rem;
   font: inherit;
   color: inherit;
   background: var(--choice-background);
   cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
 }
 
 button:hover {
   background: var(--choice-hover-background);
+  box-shadow: var(--app-text-glow);
 }
 
 .restart-button {
@@ -132,6 +140,10 @@ button:hover {
   margin: 0;
 }
 
+.status-screen h1 {
+  text-shadow: var(--app-text-glow);
+}
+
 .start-screen {
   min-height: calc(100vh - 3rem);
   display: grid;
@@ -143,6 +155,10 @@ button:hover {
 .start-screen h1,
 .start-screen p {
   margin: 0;
+}
+
+.start-screen h1 {
+  text-shadow: var(--app-text-glow);
 }
 
 .start-screen button {
