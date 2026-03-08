@@ -34,6 +34,7 @@ describe("GameScreen", () => {
     );
 
     expect(html.includes("Open the door")).toBe(true);
+    expect(html.includes("Hide transcript")).toBe(true);
     expect(html.includes("You won this run")).toBe(false);
     expect(html.includes("You lost this run")).toBe(false);
   });

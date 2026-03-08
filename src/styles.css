@@ -98,6 +98,16 @@ button:hover {
   background: var(--restart-background);
 }
 
+.panel-controls {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.history-toggle-button {
+  background: transparent;
+}
+
 .history-panel h2 {
   margin-top: 0;
 }

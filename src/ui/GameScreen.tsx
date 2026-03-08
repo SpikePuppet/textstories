@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { GameNode, HistoryEntry } from "../game/types";
 
 interface GameScreenProps {
@@ -16,14 +17,23 @@ function formatHistoryEntry(entry: HistoryEntry): string {
   return `From '${entry.fromNodeId}', picked '${entry.choiceLabel}' and reached '${entry.toNodeId}'.`;
 }
 
-export function GameScreen({ gameTitle, currentNode, history, onChoose, onRestart }: GameScreenProps) {
+export function GameScreen({
+  gameTitle,
+  currentNode,
+  history,
+  onChoose,
+  onRestart,
+}: GameScreenProps) {
   const isTerminal = currentNode.type !== "scene";
+  const [isHistoryVisible, setIsHistoryVisible] = useState(true);
 
   return (
     <main className="app-shell">
       <section className="panel scene-panel">
         <h1>{gameTitle}</h1>
-        <p className={`node-type node-type-${currentNode.type}`}>{currentNode.type.toUpperCase()}</p>
+        <p className={`node-type node-type-${currentNode.type}`}>
+          {currentNode.type.toUpperCase()}
+        </p>
         <p className="scene-text">{currentNode.text}</p>
 
         {!isTerminal ? (
@@ -40,19 +50,30 @@ export function GameScreen({ gameTitle, currentNode, history, onChoose, onRestar
           </p>
         )}
 
-        <button className="restart-button" type="button" onClick={onRestart}>
-          Restart
-        </button>
+        <div className="panel-controls">
+          <button className="restart-button" type="button" onClick={onRestart}>
+            Restart
+          </button>
+          <button
+            className="history-toggle-button"
+            type="button"
+            onClick={() => setIsHistoryVisible((current) => !current)}
+          >
+            {isHistoryVisible ? "Hide transcript" : "Show transcript"}
+          </button>
+        </div>
       </section>
 
-      <aside className="panel history-panel">
-        <h2>Transcript</h2>
-        <ol>
-          {history.map((entry, index) => (
-            <li key={`${entry.type}-${index}`}>{formatHistoryEntry(entry)}</li>
-          ))}
-        </ol>
-      </aside>
+      {isHistoryVisible ? (
+        <aside className="panel history-panel">
+          <h2>Transcript</h2>
+          <ol>
+            {history.map((entry, index) => (
+              <li key={`${entry.type}-${index}`}>{formatHistoryEntry(entry)}</li>
+            ))}
+          </ol>
+        </aside>
+      ) : null}
     </main>
   );
 }
