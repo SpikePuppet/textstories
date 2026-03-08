@@ -114,18 +114,21 @@ button:hover {
   text-shadow: var(--app-text-glow);
 }
 
-.restart-button {
-  background: none;
-}
-
-.panel-controls {
+.top-bar {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
   display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
+  gap: 1.2rem;
 }
 
-.history-toggle-button {
-  background: transparent;
+.top-bar-button {
+  color: var(--choice-color);
+}
+
+.top-bar-button:hover {
+  color: var(--choice-hover-color);
+  text-shadow: var(--app-text-glow);
 }
 
 .history-panel {

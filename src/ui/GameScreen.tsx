@@ -35,6 +35,21 @@ export function GameScreen({
 
   return (
     <main className="app-shell">
+      <nav className="top-bar">
+        {historyEnabled ? (
+          <button
+            className="top-bar-button"
+            type="button"
+            onClick={() => setIsHistoryVisible((current) => !current)}
+          >
+            {isHistoryVisible ? "Hide transcript" : "Show transcript"}
+          </button>
+        ) : null}
+        <button className="top-bar-button" type="button" onClick={onRestart}>
+          Restart
+        </button>
+      </nav>
+
       <section className="scene-panel">
         <h1>{gameTitle}</h1>
         <p className={`node-type node-type-${currentNode.type}`}>
@@ -67,21 +82,6 @@ export function GameScreen({
             {currentNode.type === "win" ? "You won this run." : "You lost this run."}
           </p>
         )}
-
-        <div className="panel-controls">
-          <button className="restart-button" type="button" onClick={onRestart}>
-            Restart
-          </button>
-          {historyEnabled ? (
-            <button
-              className="history-toggle-button"
-              type="button"
-              onClick={() => setIsHistoryVisible((current) => !current)}
-            >
-              {isHistoryVisible ? "Hide transcript" : "Show transcript"}
-            </button>
-          ) : null}
-        </div>
       </section>
 
       {historyEnabled && isHistoryVisible ? (
