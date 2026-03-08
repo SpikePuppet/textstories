@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "title": "The Iron Cellar",
+    "startNodeId": "cellar_entry",
+    "version": "1.0.0",
+    "userErrorMessage": "This tale is unavailable right now. Please try again shortly."
+  },
+  "nodes": [
+    {
+      "id": "cellar_entry",
+      "type": "scene",
+      "text": "You stand in a damp cellar. A ladder leads up, and a tunnel slopes deeper underground.",
+      "choices": [
+        {
+          "id": "take_ladder",
+          "label": "Climb the ladder",
+          "nextNodeId": "guard_room"
+        },
+        {
+          "id": "follow_tunnel",
+          "label": "Follow the tunnel",
+          "nextNodeId": "flooded_chamber"
+        }
+      ]
+    },
+    {
+      "id": "guard_room",
+      "type": "scene",
+      "text": "A sleeping guard blocks a locked gate. His keys glint under a lantern.",
+      "choices": [
+        {
+          "id": "steal_keys",
+          "label": "Steal the keys",
+          "nextNodeId": "vault_exit"
+        },
+        {
+          "id": "wake_guard",
+          "label": "Wake the guard",
+          "nextNodeId": "guard_alarm"
+        }
+      ]
+    },
+    {
+      "id": "flooded_chamber",
+      "type": "scene",
+      "text": "The chamber floor is flooded. You can attempt to swim or retreat to the cellar.",
+      "choices": [
+        {
+          "id": "swim_forward",
+          "label": "Swim through the tunnel",
+          "nextNodeId": "deep_current"
+        },
+        {
+          "id": "retreat",
+          "label": "Retreat to the cellar",
+          "nextNodeId": "cellar_entry"
+        }
+      ]
+    },
+    {
+      "id": "vault_exit",
+      "type": "win",
+      "text": "You unlock the gate and slip into the moonlit courtyard. Freedom is yours."
+    },
+    {
+      "id": "guard_alarm",
+      "type": "lose",
+      "text": "The guard shouts, bells ring, and armored boots thunder down the stairs."
+    },
+    {
+      "id": "deep_current",
+      "type": "lose",
+      "text": "A violent current drags you below. The cellar keeps its secrets."
+    }
+  ]
+}
