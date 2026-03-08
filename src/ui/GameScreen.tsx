@@ -6,6 +6,7 @@ interface GameScreenProps {
   currentNode: GameNode;
   history: HistoryEntry[];
   historyEnabled: boolean;
+  showDebugInfo: boolean;
   onChoose: (choiceId: string) => void;
   onRestart: () => void;
 }
@@ -23,6 +24,7 @@ export function GameScreen({
   currentNode,
   history,
   historyEnabled,
+  showDebugInfo,
   onChoose,
   onRestart,
 }: GameScreenProps) {
@@ -52,9 +54,11 @@ export function GameScreen({
 
       <section className="scene-panel">
         <h1>{gameTitle}</h1>
-        <p className={`node-type node-type-${currentNode.type}`}>
-          {currentNode.type.toUpperCase()}
-        </p>
+        {showDebugInfo ? (
+          <p className={`node-type node-type-${currentNode.type}`}>
+            {currentNode.type.toUpperCase()}
+          </p>
+        ) : null}
         <p className="scene-text">{currentNode.text}</p>
 
         {!isTerminal ? (

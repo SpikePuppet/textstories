@@ -30,6 +30,7 @@ export default function App() {
     DEFAULT_ERROR_MESSAGE,
   );
   const [historyEnabled, setHistoryEnabled] = useState(true);
+  const [themeId, setThemeId] = useState(DEFAULT_THEME_ID);
   const [hasStarted, setHasStarted] = useState(false);
 
   useEffect(() => {
@@ -46,6 +47,7 @@ export default function App() {
         const gameConfig = await loadGameConfig();
         applyTheme(gameConfig.themeId);
         if (mounted) {
+          setThemeId(gameConfig.themeId);
           setHistoryEnabled(gameConfig.history.enabled);
         }
 
@@ -169,6 +171,7 @@ export default function App() {
       currentNode={currentNode}
       history={history}
       historyEnabled={historyEnabled}
+      showDebugInfo={themeId === "dev"}
       onChoose={handleChoice}
       onRestart={handleRestart}
     />
