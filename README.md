@@ -1,4 +1,4 @@
-# nyte-blade
+# TextStories
 
 Graph-based text adventure framework built with React + TypeScript.
 
