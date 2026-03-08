@@ -8,6 +8,7 @@ This framework treats your adventure as a graph:
 
 - Default deployed game file: `public/game-definition.json`
 - You can replace this file with your own story.
+- App config file: `public/game-config.json`
 
 ## JSON schema
 
@@ -70,3 +71,19 @@ GAME_FILE_PATH=/absolute/path/to/game.json bun run dev
 ```
 
 This path is server-only and not exposed to players.
+
+## App config options
+
+`public/game-config.json` controls non-story behavior:
+
+```json
+{
+  "themeId": "dev",
+  "history": {
+    "enabled": true
+  }
+}
+```
+
+- `themeId`: active theme key.
+- `history.enabled`: if `false`, transcript UI is removed entirely.

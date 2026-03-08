@@ -15,6 +15,7 @@ bun run dev
 ```
 
 By default, the app loads `public/game-definition.json`.
+App behavior config loads from `public/game-config.json`.
 
 ### Optional: load a local disk JSON file in development
 

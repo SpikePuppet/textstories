@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { GameNode, HistoryEntry } from "../game/types";
 
 interface GameScreenProps {
   gameTitle: string;
   currentNode: GameNode;
   history: HistoryEntry[];
+  historyEnabled: boolean;
   onChoose: (choiceId: string) => void;
   onRestart: () => void;
 }
@@ -21,11 +22,16 @@ export function GameScreen({
   gameTitle,
   currentNode,
   history,
+  historyEnabled,
   onChoose,
   onRestart,
 }: GameScreenProps) {
   const isTerminal = currentNode.type !== "scene";
-  const [isHistoryVisible, setIsHistoryVisible] = useState(true);
+  const [isHistoryVisible, setIsHistoryVisible] = useState(historyEnabled);
+
+  useEffect(() => {
+    setIsHistoryVisible(historyEnabled);
+  }, [historyEnabled]);
 
   return (
     <main className="app-shell">
@@ -54,17 +60,19 @@ export function GameScreen({
           <button className="restart-button" type="button" onClick={onRestart}>
             Restart
           </button>
-          <button
-            className="history-toggle-button"
-            type="button"
-            onClick={() => setIsHistoryVisible((current) => !current)}
-          >
-            {isHistoryVisible ? "Hide transcript" : "Show transcript"}
-          </button>
+          {historyEnabled ? (
+            <button
+              className="history-toggle-button"
+              type="button"
+              onClick={() => setIsHistoryVisible((current) => !current)}
+            >
+              {isHistoryVisible ? "Hide transcript" : "Show transcript"}
+            </button>
+          ) : null}
         </div>
       </section>
 
-      {isHistoryVisible ? (
+      {historyEnabled && isHistoryVisible ? (
         <aside className="panel history-panel">
           <h2>Transcript</h2>
           <ol>

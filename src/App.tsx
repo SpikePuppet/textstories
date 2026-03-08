@@ -9,6 +9,7 @@ import { loadGameDefinition } from "./game/loader";
 import { applyTheme, DEFAULT_THEME_ID } from "./theme/themes";
 import type { GameNode, GameRuntime, HistoryEntry } from "./game/types";
 import { GameScreen } from "./ui/GameScreen";
+import { loadGameConfig } from "./config/game-config";
 
 const DEFAULT_ERROR_MESSAGE =
   "The adventure is taking a short break right now. Please try again in a moment.";
@@ -28,6 +29,7 @@ export default function App() {
   const [playerErrorMessage, setPlayerErrorMessage] = useState(
     DEFAULT_ERROR_MESSAGE,
   );
+  const [historyEnabled, setHistoryEnabled] = useState(true);
 
   useEffect(() => {
     applyTheme(DEFAULT_THEME_ID);
@@ -40,6 +42,12 @@ export default function App() {
       setLoadStatus(LoadStatus.LOADING);
 
       try {
+        const gameConfig = await loadGameConfig();
+        applyTheme(gameConfig.themeId);
+        if (mounted) {
+          setHistoryEnabled(gameConfig.history.enabled);
+        }
+
         const loadedDefinition = await loadGameDefinition();
         const customMessage = getUserErrorMessageFromUnknown(loadedDefinition);
         if (customMessage && mounted) {
@@ -146,6 +154,7 @@ export default function App() {
       gameTitle={gameTitle}
       currentNode={currentNode}
       history={history}
+      historyEnabled={historyEnabled}
       onChoose={handleChoice}
       onRestart={handleRestart}
     />

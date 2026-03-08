@@ -10,8 +10,8 @@ const history: HistoryEntry[] = [
     fromNodeId: "start",
     choiceId: "open-door",
     choiceLabel: "Open the door",
-    toNodeId: "hall"
-  }
+    toNodeId: "hall",
+  },
 ];
 
 describe("GameScreen", () => {
@@ -20,7 +20,7 @@ describe("GameScreen", () => {
       id: "start",
       type: "scene",
       text: "At the beginning",
-      choices: [{ id: "open-door", label: "Open the door", nextNodeId: "hall" }]
+      choices: [{ id: "open-door", label: "Open the door", nextNodeId: "hall" }],
     };
 
     const html = renderToStaticMarkup(
@@ -28,9 +28,10 @@ describe("GameScreen", () => {
         gameTitle="Test"
         currentNode={node}
         history={history}
+        historyEnabled={true}
         onChoose={() => {}}
         onRestart={() => {}}
-      />
+      />,
     );
 
     expect(html.includes("Open the door")).toBe(true);
@@ -43,7 +44,7 @@ describe("GameScreen", () => {
     const node: GameNode = {
       id: "win",
       type: "win",
-      text: "You did it"
+      text: "You did it",
     };
 
     const html = renderToStaticMarkup(
@@ -51,9 +52,10 @@ describe("GameScreen", () => {
         gameTitle="Test"
         currentNode={node}
         history={history}
+        historyEnabled={true}
         onChoose={() => {}}
         onRestart={() => {}}
-      />
+      />,
     );
 
     expect(html.includes("You won this run.")).toBe(true);
@@ -65,7 +67,7 @@ describe("GameScreen", () => {
       id: "hall",
       type: "scene",
       text: "In the hall",
-      choices: [{ id: "continue", label: "Continue", nextNodeId: "end" }]
+      choices: [{ id: "continue", label: "Continue", nextNodeId: "end" }],
     };
 
     const html = renderToStaticMarkup(
@@ -73,16 +75,40 @@ describe("GameScreen", () => {
         gameTitle="Test"
         currentNode={node}
         history={history}
+        historyEnabled={true}
         onChoose={() => {}}
         onRestart={() => {}}
-      />
+      />,
     );
 
     expect(html.includes("Started at &#x27;start&#x27;.")).toBe(true);
     expect(
       html.includes(
-        "From &#x27;start&#x27;, picked &#x27;Open the door&#x27; and reached &#x27;hall&#x27;."
-      )
+        "From &#x27;start&#x27;, picked &#x27;Open the door&#x27; and reached &#x27;hall&#x27;.",
+      ),
     ).toBe(true);
+  });
+
+  test("hides transcript and toggle when history is disabled", () => {
+    const node: GameNode = {
+      id: "hall",
+      type: "scene",
+      text: "In the hall",
+      choices: [{ id: "continue", label: "Continue", nextNodeId: "end" }],
+    };
+
+    const html = renderToStaticMarkup(
+      <GameScreen
+        gameTitle="Test"
+        currentNode={node}
+        history={history}
+        historyEnabled={false}
+        onChoose={() => {}}
+        onRestart={() => {}}
+      />,
+    );
+
+    expect(html.includes("Hide transcript")).toBe(false);
+    expect(html.includes("Transcript")).toBe(false);
   });
 });
